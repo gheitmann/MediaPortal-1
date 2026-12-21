@@ -10,7 +10,7 @@
 			<description>BG</description>
 			<type>image</type>
 			<id>0</id>
-			<texture>BasicHomeBG\music_default.jpg</texture>
+			<texture>background.png</texture>
 			<width>1920</width>
 			<height>1080</height>
 		</control>
@@ -24,7 +24,7 @@
 			<posY>676</posY>
 			<width>1560</width>
 			<height>402</height>
-			<texture>music_nowplaying_bg.png</texture>
+			<texture>now_playing_music_bg.png</texture>
     		<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
     		<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
         </control>
@@ -37,7 +37,7 @@
     		<posY>33</posY>
 			<width>1560</width>
 			<height>652</height>
-    		<texture>lastfm_details_bg.png</texture>
+    		<texture>context_background.png</texture>
     		<animation effect="fade" start="100" end="0" time="200" reversible="false">Hidden</animation>
     		<animation effect="fade" start="0" end="100" delay="150" time="400" reversible="false">Visible</animation>
     		<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
@@ -80,7 +80,7 @@
 		<posY>840</posY>
 		<width>188</width>
 		<height>80</height>
-		<texture>EQ_bg.png</texture>
+		<texture>now_playing_music_bg.png</texture>
 		<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 		<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
 	</control>
@@ -93,7 +93,7 @@
 		<posY>852</posY>
 		<width>158</width>
 		<height>55</height>
-		<texture>MusicPlayingNow_EQ.gif</texture>
+		<texture>osd_progress_background.png</texture>
         <visible>player.playing</visible>
 		<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 		<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
@@ -204,7 +204,7 @@
             <posY>746</posY>
             <width>250</width>
             <height>250</height>
-            <texture mask="music_listview_mask.png">#Play.Current.Thumb</texture>
+            <texture mask="music_thumb_mask.png">#Play.Current.Thumb</texture>
 			<keepaspectratio>yes</keepaspectratio>
 			<centered>yes</centered>	
 			<zoom>yes</zoom>			
@@ -220,7 +220,7 @@
 			<posY>310</posY>
 			<width>530</width>
 			<height>555</height>
-			<texture>music_thumb_big_overlay_reflect.png</texture>
+			<texture>music_now_playing_shadow.png</texture>
 			<visible>player.hasmedia</visible>
 			<animation effect="fade" time="150" reversible="false">visible</animation>
 		</control>

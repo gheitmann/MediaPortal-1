@@ -53,6 +53,7 @@
       <id>2</id>
       <posX>36</posX>
       <posY>974</posY>
+      <width>160</width>
       <font>TitanLight20</font>
       <textcolor>ffffffff</textcolor>
       <label>#currentplaytime</label>
@@ -84,9 +85,9 @@
       <description>video info</description>
       <type>fadelabel</type>
       <id>5</id>
-      <posX>90</posX>
+      <posX>220</posX>
       <posY>974</posY>
-      <width>1250</width>
+      <width>1120</width>
       <font>TitanLight20</font>
       <textcolor>ffffffff</textcolor>
       <label>#Play.Current.Title</label>

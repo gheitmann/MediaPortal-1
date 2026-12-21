@@ -50,7 +50,7 @@
       <posY>50</posY>
       <width>590</width>
       <height>41</height>
-      <texture>searchBlock.PNG</texture>
+      <texture>background.png</texture>
     </control>
 	
     <control>

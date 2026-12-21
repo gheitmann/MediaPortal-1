@@ -32,7 +32,7 @@
         <posY>153</posY>
 		<width>725</width>
 		<height>482</height>
-		<texture>listcontrol_bg.png</texture>
+		<texture>black.png</texture>
 		<animation effect="fade" time="100">WindowOpen</animation>
 		<animation effect="fade" time="100">WindowClose</animation>
 		<visible>facadeview.list</visible>
@@ -46,7 +46,7 @@
         <posY>678</posY>
 		<width>725</width>
 		<height>51</height>
-		<texture>listcontrol_bg_info.png</texture>
+		<texture>black.png</texture>
 		<animation effect="fade" time="100">WindowOpen</animation>
 		<animation effect="fade" time="100">WindowClose</animation>
 		<visible>facadeview.list</visible>
@@ -59,7 +59,7 @@
 		<posY>64</posY>
 		<width>150</width>
 		<height>46</height>
-		<texture>tvgemist_nlgemist_logo_big.png</texture>
+		<texture>defaultTVlogo.png</texture>
 		<visible>string.contains(#zender,NED)</visible>
 		<animation effect="fade" time="100">WindowOpen</animation>
 		<animation effect="fade" time="100">WindowClose</animation>
@@ -72,7 +72,7 @@
 		<posY>64</posY>
 		<width>150</width>
 		<height>46</height>
-		<texture>tvgemist_rtlgemist_logo_big.png</texture>
+		<texture>defaultTVlogo.png</texture>
 		<visible>string.contains(#zender,RTL)</visible>
 		<animation effect="fade" time="100">WindowOpen</animation>
 		<animation effect="fade" time="100">WindowClose</animation>
@@ -85,7 +85,7 @@
 		<posY>64</posY>
 		<width>150</width>
 		<height>46</height>
-		<texture>tvgemist_sbsgemist_logo_big.png</texture>
+		<texture>defaultTVlogo.png</texture>
 		<visible>string.contains(#zender,NET5) | string.contains(#zender,SBS6) | string.contains(#zender,VERONICA)</visible>
 		<animation effect="fade" time="100">WindowOpen</animation>
 		<animation effect="fade" time="100">WindowClose</animation>
@@ -342,7 +342,7 @@
 			<posY>188</posY>
 			<width>77</width>
 			<height>21</height>
-			<texture>tvgemist_nlgemist_logo.png</texture>
+			<texture>defaultTVlogo.png</texture>
 			<animation effect="fade" time="100">WindowOpen</animation>
 			<animation effect="fade" time="100">WindowClose</animation>
 		</control>
@@ -354,7 +354,7 @@
 			<posY>238</posY>
 			<width>77</width>
 			<height>21</height>
-			<texture>tvgemist_rtlgemist_logo.png</texture>
+			<texture>defaultTVlogo.png</texture>
 			<animation effect="fade" time="100">WindowOpen</animation>
 			<animation effect="fade" time="100">WindowClose</animation>
 		</control>
@@ -366,7 +366,7 @@
 			<posY>288</posY>
 			<width>77</width>
 			<height>21</height>
-			<texture>tvgemist_sbsgemist_logo.png</texture>
+			<texture>defaultTVlogo.png</texture>
 			<animation effect="fade" time="100">WindowOpen</animation>
 			<animation effect="fade" time="100">WindowClose</animation>
 		</control>
@@ -394,7 +394,7 @@
 	    <posY>161</posY>
 	    <width>457</width>
 	    <height>295</height>
-		<texture>blackborders_recordings.png</texture>
+		<texture>black.png</texture>
 		<animation effect="fade" time="100">WindowOpen</animation>
 		<animation effect="fade" time="100">WindowClose</animation>
 	</control>

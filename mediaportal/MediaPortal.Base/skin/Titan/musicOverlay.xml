@@ -56,6 +56,7 @@
       <id>2</id>
       <posX>168</posX>
       <posY>974</posY>
+      <width>160</width>
       <font>TitanLight20</font>
       <textcolor>ffffffff</textcolor>
       <label>#currentplaytime</label>
@@ -87,12 +88,12 @@
       <description>music info</description>
       <type>fadelabel</type>
       <id>5</id>
-      <posX>230</posX>
+      <posX>340</posX>
       <posY>974</posY>
-      <width>1100</width>
+      <width>1260</width>
       <font>TitanLight20</font>
       <textcolor>ffffffff</textcolor>
-      <label>#Play.Current.Title #Play.Current.Artist</label>
+      <label>#Play.Current.Title - #Play.Current.Artist</label>
       <visible>Player.HasAudio</visible>
     </control>
     <control>
