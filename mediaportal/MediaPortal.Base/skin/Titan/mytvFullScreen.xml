@@ -394,7 +394,7 @@
 			<width>650</width>
 			<label>-</label>
 			<align>left</align>
-			<font>dingbats</font>
+			<font>TitanLight16</font>
 			<textcolor>ivory</textcolor>
 			<visible>yes</visible>
 		</control>
@@ -407,7 +407,7 @@
 			<width>650</width>
 			<label>-</label>
 			<align>left</align>
-			<font>dingbats</font>
+			<font>TitanLight16</font>
 			<textcolor>ivory</textcolor>
 			<visible>yes</visible>
 		</control>
@@ -420,7 +420,7 @@
 			<width>650</width>
 			<label>-</label>
 			<align>left</align>
-			<font>dingbats</font>
+			<font>TitanLight16</font>
 			<textcolor>ivory</textcolor>
 			<visible>yes</visible>
 		</control>
@@ -433,7 +433,7 @@
 			<width>650</width>
 			<label>-</label>
 			<align>left</align>
-			<font>dingbats</font>
+			<font>TitanLight16</font>
 			<textcolor>ivory</textcolor>
 			<visible>yes</visible>
 		</control>

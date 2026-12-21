@@ -332,7 +332,7 @@
 		<type>button</type>
 		<posX>-2000</posX>
 		<posY>80</posY>
-		<font>Segoe Light18</font>
+		<font>TitanLight20</font>
 		<id>4</id>
 		<onleft>2</onleft>
 		<onright>4</onright>
@@ -348,7 +348,7 @@
 		<posX>900</posX>
 		<posY>260</posY>
 		<label>-</label>
-		<font>Segoe Light40</font>
+		<font>TitanLight32</font>
 		<visible>!Control.IsVisible(1000)+!Control.IsVisible(1200)+!Control.IsVisible(31)</visible>
 	</control>
 	
@@ -359,7 +359,7 @@
 		<posX>900</posX>
 		<posY>350</posY>
 		<label>-</label>
-        <font>Segoe Light40</font>
+        <font>TitanLight32</font>
 		<textcolor>6aa5cb</textcolor>
 		<visible>!Control.IsVisible(1000)+!Control.IsVisible(1200)+!Control.IsVisible(31)</visible>
 	</control>
@@ -509,7 +509,7 @@
 		<width>185</width>
 		<align>center</align>
 		<label>-</label>
-		<font>fontB26</font>
+		<font>fontB20</font>
 		<textcolor>White</textcolor>
 	<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 	<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
@@ -525,7 +525,7 @@
 		<width>185</width>
 		<align>center</align>
 		<label>-</label>
-		<font>fontB26</font>
+		<font>fontB20</font>
 		<textcolor>6aa5cb</textcolor>
 	<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 	<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
@@ -568,7 +568,7 @@
 		<width>185</width>
 		<align>center</align>
 		<label>-</label>
-		<font>TitanLight18</font>
+		<font>TitanLight20</font>
 		<textcolor>ff6aa5cb</textcolor>
 	<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 	<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
@@ -583,7 +583,7 @@
 		<width>185</width>
 		<align>center</align>
 		<label>-</label>
-		<font>fontB26</font>
+		<font>fontB20</font>
 		<textcolor>White</textcolor>
 	<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 	<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
@@ -598,7 +598,7 @@
 		<width>185</width>
 		<align>center</align>
 		<label>-</label>
-		<font>fontB26</font>
+		<font>fontB20</font>
 		<textcolor>6aa5cb</textcolor>
 	<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 	<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
@@ -656,7 +656,7 @@
 		<width>185</width>
 		<align>center</align>
 		<label>-</label>
-		<font>TitanLight18</font>
+		<font>TitanLight20</font>
 		<textcolor>ff6aa5cb</textcolor>
 	<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 	<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
@@ -671,7 +671,7 @@
 		<width>185</width>
 		<align>center</align>
 		<label>-</label>
-		<font>fontB26</font>
+		<font>fontB20</font>
 		<textcolor>White</textcolor>
 	<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 	<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
@@ -686,7 +686,7 @@
 		<width>185</width>
 		<align>center</align>
 		<label>-</label>
-		<font>fontB26</font>
+		<font>fontB20</font>
 		<textcolor>6aa5cb</textcolor>
 	<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 	<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
@@ -744,7 +744,7 @@
 		<width>185</width>
 		<align>center</align>
 		<label>-</label>
-		<font>TitanLight18</font>
+		<font>TitanLight20</font>
 		<textcolor>ff6aa5cb</textcolor>
 	<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 	<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
@@ -759,7 +759,7 @@
 		<width>185</width>
 		<align>center</align>
 		<label>-</label>
-		<font>fontB26</font>
+		<font>fontB20</font>
 		<textcolor>White</textcolor>
 	<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 	<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
@@ -774,7 +774,7 @@
 		<width>185</width>
 		<align>center</align>
 		<label>-</label>
-		<font>fontB26</font>
+		<font>fontB20</font>
 		<textcolor>6aa5cb</textcolor>
 	<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 	<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
@@ -833,7 +833,7 @@
 		<width>185</width>
 		<align>center</align>
 		<label>-</label>
-		<font>TitanLight18</font>
+		<font>TitanLight20</font>
 		<textcolor>ff6aa5cb</textcolor>
 	<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 	<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
@@ -848,7 +848,7 @@
 		<width>185</width>
 		<align>center</align>
 		<label>-</label>
-		<font>fontB26</font>
+		<font>fontB20</font>
 		<textcolor>White</textcolor>
 	<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 	<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
@@ -863,7 +863,7 @@
 		<width>185</width>
 		<align>center</align>
 		<label>-</label>
-		<font>fontB26</font>
+		<font>fontB20</font>
 		<textcolor>6aa5cb</textcolor>
 	<animation effect="fade" start="0" end="100" time="300" delay="350">WindowOpen</animation>
 	<animation effect="fade" start="100" end="0" time="0" delay="0">WindowClose</animation>
