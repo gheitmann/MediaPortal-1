@@ -4,6 +4,7 @@
     <control>
         <description>notifier</description>
         <type>notifier</type>
+        <id>20950</id>
         <posX>30</posX>
         <posY>985</posY>
         <width>1920</width>
