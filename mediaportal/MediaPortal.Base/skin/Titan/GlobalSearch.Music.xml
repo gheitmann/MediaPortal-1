@@ -1,9 +1,9 @@
-﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<!--version="1.0" encoding="utf-8" standalone="yes"-->
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <window>
   <id>30885</id>
   <defaultcontrol>2</defaultcontrol>
   <allowoverlay>yes</allowoverlay>
+  <define>#header.label:137</define>
   <define>#usePlayFanart:Yes</define>
   <define>#useSelectedFanart:Yes</define>
   <controls>
@@ -31,93 +31,88 @@
     </control>
     <control>
       <type>group</type>
-      <description>group element</description>
+      <description>Search options</description>
       <posX>60</posX>
       <posY>270</posY>
       <width>450</width>
-      <height>568</height>
+      <height>430</height>
       <layout>StackLayout</layout>
-      <control>
+      <control Style="SettingsButton">
         <type>button</type>
         <description>Search Phrase Button</description>
         <id>2</id>
-        <onup>17</onup>
-        <width>450</width>
         <label>#GlobalSearch.Translation.SearchPhrase.Label</label>
+        <onup>9</onup>
+        <ondown>7</ondown>
         <onleft>2</onleft>
         <onright>50</onright>
       </control>
-      <control>
+      <control Style="SettingsButton">
         <type>button</type>
         <description>Search History</description>
         <id>7</id>
-        <width>450</width>
         <label>#GlobalSearch.Translation.SearchHistory.Label</label>
+        <onup>2</onup>
+        <ondown>6</ondown>
         <onleft>7</onleft>
         <onright>50</onright>
       </control>
-      <control>
+      <control Style="SettingsButton">
         <type>button</type>
         <description>Search Fields</description>
         <id>6</id>
-        <width>450</width>
         <label>#GlobalSearch.Translation.SearchFields.Label</label>
+        <onup>7</onup>
+        <ondown>10</ondown>
         <onleft>6</onleft>
         <onright>50</onright>
       </control>
-      <control>
+      <control Style="SettingsButton">
         <type>button</type>
         <description>Search Type</description>
         <id>10</id>
-        <width>450</width>
         <label>#GlobalSearch.Translation.SearchType.Label</label>
+        <onup>6</onup>
+        <ondown>3</ondown>
         <onleft>10</onleft>
         <onright>50</onright>
       </control>
-      <control>
+      <control Style="SettingsCheckButton">
         <type>checkbutton</type>
         <description>Case Sensitivity</description>
         <id>3</id>
-        <width>450</width>
         <label>#GlobalSearch.Translation.CaseSensitive.Label</label>
+        <onup>10</onup>
+        <ondown>8</ondown>
         <onleft>3</onleft>
         <onright>50</onright>
-        <ondown>99</ondown>
       </control>
-      <control>
+      <control Style="SettingsButton">
         <type>button</type>
-        <description>JumpTo Now Playing</description>
-        <id>99</id>
-        <width>450</width>
-        <label>4540</label>
-        <onleft>99</onleft>
+        <description>Jump to My Music</description>
+        <id>8</id>
+        <label>2</label>
         <onup>3</onup>
+        <ondown>9</ondown>
+        <onleft>8</onleft>
         <onright>50</onright>
+      </control>
+      <control Style="SettingsButton">
+        <type>button</type>
+        <description>Jump to Now Playing</description>
+        <id>9</id>
+        <label>4540</label>
+        <onup>8</onup>
         <ondown>2</ondown>
-        <hyperlink>510</hyperlink>
-        <visible>player.hasmedia</visible>
+        <onleft>9</onleft>
+        <onright>50</onright>
       </control>
     </control>
     <control>
-      <type>image</type>
-      <description>album art image</description>
-      <id>1</id>
-      <posX>75</posX>
-      <posY>585</posY>
-      <width>330</width>
-      <height>330</height>
-      <texture>#selectedthumb</texture>
-      <keepaspectratio>yes</keepaspectratio>
-      <centered>yes</centered>
-      <zoom>yes</zoom>
-      <visible>!player.hasmedia</visible>
-    </control>
-    <control>
-      <description>group element</description>
+      <description>Search results</description>
       <type>group</type>
-      <visible>!Control.HasFocus(50)</visible>
       <control>
-        <description>composite control consisting of a list control and a thumbnail panel</description>
+        <description>Composite control consisting of a list control and a thumbnail panel</description>
         <type>facadeview</type>
         <id>50</id>
         <control style="NoShadow">
