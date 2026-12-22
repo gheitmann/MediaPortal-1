@@ -18,3 +18,11 @@ jobs:
           python-version: '3.x'
       - name: Check Titan skin contract
         run: python scripts/check_titan_skin.py
+      - name: Checkout TitanExtended port
+        uses: actions/checkout@v4
+        with:
+          repository: gheitmann/TitanExtended
+          ref: main
+          path: titan-extended
+      - name: Check Titan skin with TitanExtended additional parts
+        run: python scripts/check_titan_skin.py --extended titan-extended

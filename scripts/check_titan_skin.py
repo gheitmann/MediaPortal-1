@@ -7,6 +7,9 @@ Checks:
 - literal texture/mask references exist under Media/ (case-insensitive)
 - referenced fonts are defined in fonts.xml
 - duplicate top-level window IDs are limited to the documented variants
+- optional --extended overlay (TitanExtended worktree or skin tree):
+  validates its XML/assets together with Titan, checks theme versions and
+  reports any file that would replace a stock Titan file
 
 Exit code 0 on success, 1 on errors.
 """
@@ -26,18 +29,76 @@ TEXTURE_TAGS = {
 FONT_TAGS = {"font", "font2", "labelFont", "fontFocus"}
 
 
-def resolve_existing(base_dirs: list[str], name: str, index: set[str]) -> bool:
-    rel = os.path.normpath(name.replace("\\", "/")).lower()
-    if rel.startswith("../") or rel.startswith("/"):
-        return False
-    return os.path.basename(rel) in index if len(base_dirs) == 0 else (
-        os.path.exists(os.path.join(base_dirs[0], rel))
-        or rel in index
-    )
+def _rel(path: str, base: str) -> str:
+    return os.path.relpath(path, base).replace("\\", "/")
+
+
+def collect_overlay(path: str, errors: list[str]) -> dict[str, str]:
+    """Return overlay files mapped to their Titan skin relative path.
+
+    Accepts:
+    - an upstream MediaPortal/TitanExtended worktree (extensions/, Themes/)
+    - a built TitanExtended checkout (skin/Titan/)
+    - a plain skin overlay directory
+    """
+    if not os.path.isdir(path):
+        errors.append(f"extended directory not found: {path}")
+        return {}
+    files: dict[str, str] = {}
+    duplicates: set[str] = set()
+
+    def add(dest: str, source: str) -> None:
+        key = dest.replace("\\", "/")
+        if key.lower() in files:
+            duplicates.add(key)
+        else:
+            files[key.lower()] = source
+
+    ext_dir = os.path.join(path, "extensions")
+    if os.path.isdir(ext_dir):
+        for root, _, names in os.walk(ext_dir):
+            for name in names:
+                full = os.path.join(root, name)
+                rel = _rel(full, ext_dir)
+                parts = rel.split("/")
+                low = [p.lower() for p in parts]
+                if "media" in low:
+                    idx = low.index("media")
+                    add("Media/" + "/".join(parts[idx + 1:]), full)
+                elif name.lower().endswith(".xml"):
+                    add(name, full)
+        themes_dir = os.path.join(path, "Themes")
+        if os.path.isdir(themes_dir):
+            for root, _, names in os.walk(themes_dir):
+                for name in names:
+                    full = os.path.join(root, name)
+                    add("Themes/" + _rel(full, themes_dir), full)
+    else:
+        root_dir = path
+        for possible in (os.path.join(path, "skin", "Titan"),
+                         os.path.join(path, "tree", "skin", "Titan")):
+            if os.path.isdir(possible):
+                root_dir = possible
+                break
+        for root, _, names in os.walk(root_dir):
+            for name in names:
+                full = os.path.join(root, name)
+                add(_rel(full, root_dir), full)
+    for dup in sorted(duplicates):
+        errors.append(f"duplicate extended file: {dup}")
+    return files
 
 
 def main() -> int:
-    skin = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_SKIN
+    skin = DEFAULT_SKIN
+    extended = None
+    args = sys.argv[1:]
+    while args:
+        arg = args.pop(0)
+        if arg == "--extended" and args:
+            extended = args.pop(0)
+        else:
+            skin = arg
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -45,46 +106,93 @@ def main() -> int:
         print(f"skin directory not found: {skin}")
         return 1
 
-    media_dir = os.path.join(skin, "Media")
+    # Collect file maps (lower-case relative path -> actual path/source).
+    core_files: dict[str, str] = {}
+    for root, _, names in os.walk(skin):
+        for name in names:
+            full = os.path.join(root, name)
+            core_files[_rel(full, skin).lower()] = full
+
+    overlay_files: dict[str, str] = {}
+    overlay_origin: dict[str, str] = {}
+    if extended:
+        for rel_low, source in collect_overlay(extended, errors).items():
+            if rel_low in core_files:
+                errors.append(f"extended file replaces stock file: {rel_low}")
+            overlay_files[rel_low] = source
+            overlay_origin[rel_low] = os.path.basename(source)
+
     media_index: set[str] = set()
     media_rel_index: set[str] = set()
-    for root, _, files in os.walk(media_dir):
-        for f in files:
-            media_index.add(f.lower())
-            media_rel_index.add(
-                os.path.relpath(os.path.join(root, f), media_dir).replace("\\", "/").lower()
-            )
+
+    def add_media(rel: str) -> None:
+        parts = rel.lower().split("/")
+        if "media" in parts:
+            idx = parts.index("media")
+            tail = "/".join(parts[idx + 1:])
+            media_index.add(os.path.basename(rel))
+            media_rel_index.add(tail)
+
+    for rel in set(core_files) | set(overlay_files):
+        add_media(rel)
 
     fonts: set[str] = set()
-    fonts_path = os.path.join(skin, "fonts.xml")
-    if not os.path.exists(fonts_path):
-        errors.append("fonts.xml missing")
-    else:
-        root = ET.parse(fonts_path).getroot()
+
+    def add_fonts(path: str) -> None:
+        if not os.path.exists(path):
+            return
+        root = ET.parse(path).getroot()
         for f in root.findall("font"):
             n = (f.findtext("name") or "").strip()
             if n:
                 fonts.add(n.lower())
 
-    xml_files: list[str] = []
-    for root, _, files in os.walk(skin):
-        for f in files:
-            if f.lower().endswith(".xml"):
-                xml_files.append(os.path.join(root, f))
+    fonts_path = os.path.join(skin, "fonts.xml")
+    if not os.path.exists(fonts_path):
+        errors.append("fonts.xml missing")
+    else:
+        add_fonts(fonts_path)
+    if extended:
+        for rel_low, source in overlay_files.items():
+            if rel_low == "fonts.xml":
+                add_fonts(source)
+
+    # Core version for theme version checks.
+    core_version = ""
+    ref_path = os.path.join(skin, "references.xml")
+    if os.path.exists(ref_path):
+        ref_root = ET.parse(ref_path).getroot()
+        skip = ref_root.find("skin")
+        if skip is not None:
+            core_version = (skip.findtext("version") or "").strip()
+
+    all_paths_lower = set(core_files) | set(overlay_files)
+    xml_entries: list[tuple[str, str, bool]] = []
+    for rel_low, path in sorted(core_files.items()):
+        if rel_low.endswith(".xml"):
+            xml_entries.append((rel_low, path, False))
+    for rel_low, path in sorted(overlay_files.items()):
+        if rel_low.endswith(".xml"):
+            xml_entries.append((rel_low, path, True))
 
     window_ids: dict[str, list[str]] = {}
-    for path in sorted(xml_files):
-        rel = os.path.relpath(path, skin).replace("\\", "/")
+    for rel_low, path, is_overlay in xml_entries:
+        rel = rel_low if not is_overlay else "extended/" + rel_low
         try:
             root = ET.parse(path).getroot()
         except Exception as exc:  # noqa: BLE001
             errors.append(f"XML parse error: {rel}: {exc}")
             continue
 
-        if os.path.dirname(rel) == "" and root.tag.lower() == "window":
+        if os.path.dirname(rel_low) == "" and root.tag.lower() == "window":
             wid = (root.findtext("id") or "").strip()
             if wid:
                 window_ids.setdefault(wid, []).append(rel)
+
+        if is_overlay and re.match(r"themes/[^/]+/theme\.xml$", rel_low):
+            tv = (root.findtext(".//version") or root.findtext("version") or "").strip()
+            if core_version and tv != core_version:
+                errors.append(f"theme version mismatch in {rel}: {tv} != Titan {core_version}")
 
         for elem in root.iter():
             tag = elem.tag.split("}")[-1]
@@ -93,11 +201,12 @@ def main() -> int:
                 name = text.replace("\\", "/")
                 if not name:
                     continue
+                base_dir = os.path.dirname(rel_low)
                 candidates = [
-                    os.path.join(os.path.dirname(path), name),
-                    os.path.join(skin, name),
+                    os.path.normpath(os.path.join(base_dir, name)).replace("\\", "/").lower(),
+                    os.path.normpath(name).replace("\\", "/").lower(),
                 ]
-                if not any(os.path.exists(c) for c in candidates):
+                if not any(c in all_paths_lower for c in candidates):
                     errors.append(f"missing {tag}: {name} (in {rel})")
             elif tag in TEXTURE_TAGS:
                 val = text.replace("\\", "/")
@@ -122,13 +231,15 @@ def main() -> int:
     for wid, files in sorted(window_ids.items(), key=lambda kv: int(kv[0]) if kv[0].isdigit() else 0):
         if len(files) > 1:
             msg = f"duplicate window id {wid}: {', '.join(files)}"
-            if wid in ALLOWED_DUPLICATE_WINDOW_IDS:
+            if wid in ALLOWED_DUPLICATE_WINDOW_IDS and all(not f.startswith("extended/") for f in files):
                 warnings.append(msg)
             else:
                 errors.append(msg)
 
     print(f"skin: {skin}")
-    print(f"xml files: {len(xml_files)}; fonts: {len(fonts)}; media files: {len(media_index)}")
+    if extended:
+        print(f"extended: {extended} ({len(overlay_files)} files)")
+    print(f"xml files: {len(xml_entries)}; fonts: {len(fonts)}; media files: {len(media_index)}")
     print(f"allowed duplicate window ids: {len(ALLOWED_DUPLICATE_WINDOW_IDS)}")
     for w in warnings:
         print(f"WARN  {w}")
