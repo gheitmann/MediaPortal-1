@@ -13,7 +13,7 @@
       <height>144</height>
       <texture>black.png</texture>
       <colordiffuse>cc000000</colordiffuse>
-      <visible>Player.HasAudio</visible>
+      <visible>Player.HasAudio+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>music overlay accent line</description>
@@ -25,7 +25,7 @@
       <height>2</height>
       <texture>bar_hor.png</texture>
       <colordiffuse>ff00a2e8</colordiffuse>
-      <visible>Player.HasAudio</visible>
+      <visible>Player.HasAudio+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>video rectangle (compatibility control)</description>
@@ -48,7 +48,7 @@
       <texture>#Play.Current.Thumb</texture>
       <keepaspectratio>yes</keepaspectratio>
       <centered>yes</centered>
-      <visible>Player.HasAudio+!string.equals(#Play.Current.Thumb,)</visible>
+      <visible>Player.HasAudio+!string.equals(#Play.Current.Thumb,)+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>play time</description>
@@ -60,7 +60,7 @@
       <font>TitanLight20</font>
       <textcolor>ffffffff</textcolor>
       <label>#currentplaytime</label>
-      <visible>Player.HasAudio</visible>
+      <visible>Player.HasAudio+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>play logo</description>
@@ -71,7 +71,7 @@
       <width>26</width>
       <height>34</height>
       <texture>logo_play.png</texture>
-      <visible>Player.HasAudio+Player.Playing</visible>
+      <visible>Player.HasAudio+Player.Playing+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>pause logo</description>
@@ -82,7 +82,7 @@
       <width>28</width>
       <height>34</height>
       <texture>logo_pause.png</texture>
-      <visible>Player.HasAudio+Player.Paused</visible>
+      <visible>Player.HasAudio+Player.Paused+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>music info</description>
@@ -94,7 +94,7 @@
       <font>TitanLight20</font>
       <textcolor>ffffffff</textcolor>
       <label>#Play.Current.Title - #Play.Current.Artist</label>
-      <visible>Player.HasAudio</visible>
+      <visible>Player.HasAudio+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>big play time (compatibility control)</description>
@@ -117,7 +117,7 @@
       <textcolor>ff00a2e8</textcolor>
       <align>right</align>
       <label>#currentremaining</label>
-      <visible>Player.HasAudio</visible>
+      <visible>Player.HasAudio+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>fast forward logo</description>
@@ -128,7 +128,7 @@
       <width>36</width>
       <height>34</height>
       <texture>logo_fastforward.png</texture>
-      <visible>Player.HasAudio+Player.Forwarding</visible>
+      <visible>Player.HasAudio+Player.Forwarding+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>rewind logo</description>
@@ -139,7 +139,7 @@
       <width>36</width>
       <height>34</height>
       <texture>logo_rewind.png</texture>
-      <visible>Player.HasAudio+Player.Rewinding</visible>
+      <visible>Player.HasAudio+Player.Rewinding+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>music visualisation window</description>
@@ -160,7 +160,7 @@
       <width>26</width>
       <height>26</height>
       <texture>logo_gap.png</texture>
-      <visible>Player.HasAudio</visible>
+      <visible>Player.HasAudio+!window.isvisible(35)</visible>
     </control>
     <control>
       <description>gapless playback mode</description>

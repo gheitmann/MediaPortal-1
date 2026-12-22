@@ -336,6 +336,10 @@
     <animation effect="fade" time="250">WindowClose</animation>
   </control>      
 
+  <!--            :: TITAN PULSE ::            -->
+
+  <include>BasicHome.Main.Pulse.xml</include>
+
   <!--            :: RSS ::            -->
 
   <include condition="#(plugin.isenabled('My Notifier'))">BasicHome.Main.MyNotifier.xml</include>

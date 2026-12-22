@@ -148,6 +148,7 @@ def sample_radio(s: str) -> str:
 
 def sample_overlay(s: str) -> str:
     s = re.sub(r"<id>\d+</id>", "<id>35</id>", s, count=1)
+    s = s.replace("+!window.isvisible(35)", "")
     for a, b in [("Player.HasVideo", "true"), ("Player.HasAudio", "true"),
                  ("Player.Playing", "true"), ("Player.Paused", "false"),
                  ("Player.Forwarding", "false"), ("Player.Rewinding", "false"),
