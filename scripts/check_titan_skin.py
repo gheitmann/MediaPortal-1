@@ -7,6 +7,9 @@ Checks:
 - literal texture/mask references exist under Media/ (case-insensitive)
 - referenced fonts are defined in fonts.xml
 - duplicate top-level window IDs are limited to the documented variants
+- reference gaps of plugin-owned layouts (verbatim plugin MPE1 payloads) are
+  listed in scripts/titan_plugin_layout_baseline.json and reported as
+  documented warnings instead of errors
 - optional --extended overlay (TitanExtended worktree or skin tree):
   validates its XML/assets together with Titan, checks theme versions and
   reports any file that would replace a stock Titan file
@@ -15,6 +18,7 @@ Exit code 0 on success, 1 on errors.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import sys
@@ -27,6 +31,61 @@ TEXTURE_TAGS = {
     "textureCheckmarkNoFocus",
 }
 FONT_TAGS = {"font", "font2", "labelFont", "fontFocus"}
+BASELINE_FILE = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "titan_plugin_layout_baseline.json"
+)
+
+
+def load_plugin_layout_baseline() -> dict:
+    if not os.path.exists(BASELINE_FILE):
+        return {}
+    try:
+        with open(BASELINE_FILE, encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception as exc:  # noqa: BLE001
+        print(f"baseline file unreadable: {exc}", file=sys.stderr)
+        return {}
+
+
+def apply_plugin_layout_baseline(errors: list[str], baseline: dict) -> tuple[list[str], list[tuple[str, str]]]:
+    """Downgrade documented reference gaps of plugin-owned layouts to warnings."""
+    layouts = {k.lower(): v for k, v in (baseline.get("plugin_layouts") or {}).items()}
+    textures = {x.lower() for x in baseline.get("missing_textures") or []}
+    masks = {x.lower() for x in baseline.get("missing_masks") or []}
+    fonts = {x.lower() for x in baseline.get("missing_fonts") or []}
+    imports = {x.replace("\\", "/").lower() for x in baseline.get("missing_imports") or []}
+    duplicate_ids = baseline.get("duplicate_window_ids") or {}
+    pat_file = re.compile(
+        r"^(missing texture|missing mask texture|undefined font|missing import|missing include): "
+        r"(.*) \(in (?:extended/)?([^)]+)\)$"
+    )
+    pat_dup = re.compile(r"^duplicate window id (\d+): (.*)$")
+    kept: list[str] = []
+    documented: list[tuple[str, str]] = []
+    for err in errors:
+        m = pat_file.match(err)
+        if m:
+            kind, val, filename = m.groups()
+            origin = layouts.get(filename.lower())
+            if origin:
+                v = val.replace("\\", "/").lower()
+                if ((kind == "missing texture" and v in textures)
+                        or (kind == "missing mask texture" and v in masks)
+                        or (kind == "undefined font" and v in fonts)
+                        or (kind in ("missing import", "missing include") and v in imports)):
+                    documented.append((err, origin))
+                    continue
+            kept.append(err)
+            continue
+        m = pat_dup.match(err)
+        if m:
+            wid, names = m.groups()
+            files = sorted(x.strip() for x in names.split(","))
+            if wid in duplicate_ids and sorted(duplicate_ids[wid]) == files:
+                documented.append((err, "duplicate window id in plugin layouts"))
+                continue
+        kept.append(err)
+    return kept, documented
 
 
 def _rel(path: str, base: str) -> str:
@@ -236,16 +295,25 @@ def main() -> int:
             else:
                 errors.append(msg)
 
+    baseline = load_plugin_layout_baseline()
+    documented: list[tuple[str, str]] = []
+    if baseline:
+        errors, documented = apply_plugin_layout_baseline(errors, baseline)
+
     print(f"skin: {skin}")
     if extended:
         print(f"extended: {extended} ({len(overlay_files)} files)")
     print(f"xml files: {len(xml_entries)}; fonts: {len(fonts)}; media files: {len(media_index)}")
     print(f"allowed duplicate window ids: {len(ALLOWED_DUPLICATE_WINDOW_IDS)}")
+    if documented:
+        print(f"documented plugin layout gaps: {len(documented)} (scripts/titan_plugin_layout_baseline.json)")
     for w in warnings:
         print(f"WARN  {w}")
+    for e, origin in documented:
+        print(f"WARN  documented plugin layout gap ({origin}): {e}")
     for e in errors:
         print(f"ERROR {e}")
-    print(f"result: {'FAIL' if errors else 'PASS'} ({len(errors)} errors, {len(warnings)} warnings)")
+    print(f"result: {'FAIL' if errors else 'PASS'} ({len(errors)} errors, {len(warnings) + len(documented)} warnings)")
     return 1 if errors else 0
 
 
