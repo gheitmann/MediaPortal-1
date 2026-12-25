@@ -172,5 +172,15 @@
       <visible>facadeview.list+control.hasfocus(50)</visible>
     </control>
     <import>common.facade.pictures.xml</import>
+    <control>
+      <description>compat stub sort</description>
+      <type>sortbutton</type>
+      <id>3</id>
+      <posX>0</posX>
+      <posY>0</posY>
+      <width>1</width>
+      <height>1</height>
+      <visible>no</visible>
+    </control>
   </controls>
 </window>
