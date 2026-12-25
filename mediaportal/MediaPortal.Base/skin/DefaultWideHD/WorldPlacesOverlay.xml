@@ -45,9 +45,22 @@
       <width>1920</width>
       <height>800</height>
       <keepaspectratio>yes</keepaspectratio>
-      <texture>#WorldPlaces.LocationItemCurrentImage</texture>
+      <texture>#WorldPlaces.OverlayImage</texture>
       <centered>yes</centered>
-      <visible>!string.equals(#WorldPlaces.LocationItemCurrentImage,)</visible>
+      <visible>!string.equals(#WorldPlaces.OverlayImage, )</visible>
+    </control>
+    <control>
+      <description>Overlay Footer</description>
+      <type>label</type>
+      <id>0</id>
+      <posX>0</posX>
+      <posY>1024</posY>
+      <width>1920</width>
+      <label>#WorldPlaces.OverlayFooter</label>
+      <align>center</align>
+      <textcolor>80ffffff</textcolor>
+      <font>font10</font>
+      <visible>!string.equals(#WorldPlaces.OverlayFooter, )</visible>
     </control>
   </controls>
 </window>
