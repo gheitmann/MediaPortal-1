@@ -1318,15 +1318,18 @@
       <height>1</height>
       <visible>no</visible>
     </control>
-    <control>
-      <description>compat stub 2080</description>
-      <type>image</type>
-      <id>2080</id>
-      <posX>0</posX>
-      <posY>0</posY>
-      <width>1</width>
-      <height>1</height>
-      <visible>no</visible>
-    </control>
+          <control>
+        <description>compat stub 2080</description>
+        <type>animation</type>
+        <id>2080</id>
+        <posX>-10</posX>
+        <posY>-10</posY>
+        <width>1</width>
+        <height>1</height>
+        <textures>common.waiting.1.png;common.waiting.2.png;common.waiting.3.png;common.waiting.4.png;common.waiting.5.png;common.waiting.6.png;common.waiting.7.png;common.waiting.8.png</textures>
+        <Duration>0:0:01.5</Duration>
+        <keepaspectratio>yes</keepaspectratio>
+        <visible>no</visible>
+      </control>
   </controls>
 </window>
