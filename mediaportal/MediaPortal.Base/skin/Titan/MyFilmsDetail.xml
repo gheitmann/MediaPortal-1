@@ -2050,5 +2050,110 @@ Detailmenu for technical details
 			<texture>http://ia.media-imdb.com/images/M/MV5BMTg5MzU4NDI0NF5BMl5BanBnXkFtZTcwODY3NjkxMQ@@._V1._SY275_SX400_.jpg</texture>
 		</control>
 -->
+  <control>
+    <description>compatibility stub: dummyFacadeMovieThumbsAvailable</description>
+    <type>label</type>
+    <id>45</id>
+    <posX>-10</posX>
+    <posY>-10</posY>
+    <width>1</width>
+    <height>1</height>
+    <visible>no</visible>
+  </control>
+  <control>
+    <description>compatibility stub: facadePersons</description>
+    <type>facadeview</type>
+    <id>50</id>
+    <posX>-10</posX>
+    <posY>-10</posY>
+    <width>1</width>
+    <height>1</height>
+    <visible>no</visible>
+    <control>
+      <description>compatibility stub view</description>
+      <type>listcontrol</type>
+      <id>50</id>
+      <onleft>50</onleft>
+      <onright>50</onright>
+      <onup>50</onup>
+      <ondown>50</ondown>
+    </control>
+  </control>
+  <control>
+    <description>compatibility stub: facadeMovieThumbs</description>
+    <type>facadeview</type>
+    <id>51</id>
+    <posX>-10</posX>
+    <posY>-10</posY>
+    <width>1</width>
+    <height>1</height>
+    <visible>no</visible>
+    <control>
+      <description>compatibility stub view</description>
+      <type>listcontrol</type>
+      <id>51</id>
+      <onleft>51</onleft>
+      <onright>51</onright>
+      <onup>51</onup>
+      <ondown>51</ondown>
+    </control>
+  </control>
+  <control>
+    <description>compatibility stub: BtnTraktMenu</description>
+    <type>button</type>
+    <id>110</id>
+    <posX>-10</posX>
+    <posY>-10</posY>
+    <width>1</width>
+    <height>1</height>
+    <textureFocus>-</textureFocus>
+    <textureNoFocus>-</textureNoFocus>
+    <label></label>
+    <textcolor>ffffffff</textcolor>
+    <visible>no</visible>
+  </control>
+  <control>
+    <description>compatibility stub: ImgMovieThumbsDir</description>
+    <type>multiimage</type>
+    <id>1002</id>
+    <posX>-10</posX>
+    <posY>-10</posY>
+    <width>1</width>
+    <height>1</height>
+    <visible>no</visible>
+  </control>
+  <control>
+    <description>compatibility stub: ImgID2001</description>
+    <type>image</type>
+    <id>2001</id>
+    <posX>-10</posX>
+    <posY>-10</posY>
+    <width>1</width>
+    <height>1</height>
+    <texture>-</texture>
+    <visible>no</visible>
+  </control>
+  <control>
+    <description>compatibility stub: ImgID2002</description>
+    <type>image</type>
+    <id>2002</id>
+    <posX>-10</posX>
+    <posY>-10</posY>
+    <width>1</width>
+    <height>1</height>
+    <texture>-</texture>
+    <visible>no</visible>
+  </control>
+  <control>
+    <description>compatibility stub: ImgID2003</description>
+    <type>image</type>
+    <id>2003</id>
+    <posX>-10</posX>
+    <posY>-10</posY>
+    <width>1</width>
+    <height>1</height>
+    <texture>-</texture>
+    <visible>no</visible>
+  </control>
 	</controls>
 </window>
